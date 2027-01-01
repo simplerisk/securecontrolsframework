@@ -81,16 +81,8 @@ def test_only_mapping_pdfs_are_downloaded():
     frameworks = [framework("A", "scf-strm-a.pdf"), framework("B", "scf-strm-b-1-2.pdf"), framework("D", "scf-strm-d.pdf"),
                   framework("C", "No STRM available - see NIST SP 800-53 R5"), framework("E", "scf-strm-..%2f.pdf"),
                   framework("F", "")]
-    overrides = {"B": {"pdf_file": {"file": "scf-strm-b-1.2.pdf"}}, "D": {"supplement": {}}}
-    assert fr.wanted_pdfs(frameworks, overrides) == (["scf-strm-a.pdf", "scf-strm-b-1.2.pdf", "scf-strm-d.pdf"],
-                                                     ["scf-strm-d.pdf"])
-
-
-def test_earlier_pdfs_come_from_the_newest_release_that_has_each():
-    trees = [("2026.4", ["README.md"]), ("2026.2", ["STRM/scf-strm-a.pdf"]),
-             ("2026.1", ["STRM/scf-strm-a.pdf", "STRM/scf-strm-b.pdf", "STRM/scf-strm-other.pdf"])]
-    assert fr.choose_earlier(["scf-strm-a.pdf", "scf-strm-b.pdf", "scf-strm-c.pdf"], trees) == {
-        "scf-strm-a.pdf": ("2026.2", "STRM/scf-strm-a.pdf"), "scf-strm-b.pdf": ("2026.1", "STRM/scf-strm-b.pdf")}
+    overrides = {"B": {"pdf_file": {"file": "scf-strm-b-1.2.pdf"}}}
+    assert fr.wanted_pdfs(frameworks, overrides) == ["scf-strm-a.pdf", "scf-strm-b-1.2.pdf", "scf-strm-d.pdf"]
 
 
 def test_the_version_printed_in_a_pdf():
@@ -289,6 +281,28 @@ def test_the_pull_request_says_what_to_review():
     assert "| Unmapped requirements | 2 | 2 |" in body and "| Headings | 0 | 1 |" in body
     assert "## Notes to review: 1\n\n- `Grown`: `2: the name may be cut off" in body
     assert "don't give whole: 1\n\n- `Grown`: `3 names unreadable" in body
+
+
+def test_the_pull_request_lists_every_carried_entry():
+    references = [f"SR-{n}" for n in range(200)]
+    report = reported("2027.1", names=["A", "B"])
+    report["frameworks"]["A"]["carried"] = {"from": "2026.4", "last_read": "2026.3", "references": references}
+    rv.check_report(report, "2027.1")
+    body = rv.pr_body("2027.1", built("2027.1", A=[entry("1")], B=[entry("1")]), report, None, None)
+    assert "- `A`, 200 entries from the `2026.4` list, last read from a PDF in `2026.3`: `SR-0`, `SR-1`," in body
+    assert all(f"`{reference}`" in body for reference in references)
+    assert body.index("## Carried over") < body.index("## Frameworks held")
+    assert "Carried over" not in rv.pr_body("2027.1", built("2027.1", B=[entry("1")]), reported("2027.1", names=["B"]),
+                                            None, None)
+
+
+@pytest.mark.parametrize("carried", ["SR-1", {"from": "2026.4"}, {"from": 1, "last_read": "x", "references": []},
+                                     {"from": "x", "last_read": "x", "references": "SR-1"}])
+def test_a_report_with_an_odd_carry_over_is_refused(carried):
+    report = reported("2027.1", names=["A"])
+    report["frameworks"]["A"]["carried"] = carried
+    with pytest.raises(rv.BuildError):
+        rv.check_report(report, "2027.1")
 
 
 def test_the_first_list_has_nothing_to_compare():

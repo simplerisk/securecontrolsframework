@@ -92,6 +92,7 @@ class Result:
     complete: bool = True
     held: list = field(default_factory=list)
     notes: list = field(default_factory=list)
+    carried: dict | None = None  # {"from": version, "last_read": version, "references": [...]}
 
 
 # --- Spreadsheet -----------------------------------------------------------
@@ -361,19 +362,48 @@ def collect(rows, sheet):
     return entries
 
 
-def add_from_earlier(entries, earlier, result):
-    """Add the requirements only the earlier release's PDF has, each after its predecessor there."""
+def collect_published(requirements, sheet):
+    """The entries of a published list, as collect() gives a PDF's. published keeps each one's own values."""
+    spelling = {normalized(reference): reference for reference in sheet}
+    return {spelling.get(normalized(entry["reference"]), entry["reference"]): {
+        "names": [entry["name"]] if entry["name"] else [], "texts": [entry["text"]] if entry["text"] else [],
+        "cut_names": [], "cut_texts": [], "unmapped": not entry["scf_controls"], "published": entry,
+    } for entry in requirements}
+
+
+def carry_over(entries, published, repair, sheet, result):
+    """Add the end of a list whose PDF is cut short, from the list we published for an earlier release."""
+    version, framework = published
+    if not repair.get("last_read"):
+        result.held.append("the override needs last_read, the release whose PDF last had the missing entries")
+        return entries
+    filled = add_from_earlier(entries, collect_published(framework["requirements"], sheet), result, "list")
+    if not result.held and list(filled)[:len(entries)] != list(entries):
+        result.held.append("the earlier list has entries before the end of this PDF that this PDF lacks")
+    if result.held:
+        return entries
+    carried = list(filled)[len(entries):]
+    result.carried = {"from": version, "last_read": repair["last_read"], "references": carried}
+    result.complete = framework["complete"]
+    for reference in carried:
+        if reference not in sheet and not filled[reference]["unmapped"]:
+            result.notes.append(f"{reference}: mapped in {version} and no longer, so check its kind")
+    return filled
+
+
+def add_from_earlier(entries, earlier, result, source="PDF"):
+    """Add the requirements only the earlier release's PDF or list has, each after its predecessor there."""
     unknown = [reference for reference in entries if reference not in earlier]
     if unknown:
-        result.held.append(f"the earlier PDF lacks {listed(unknown)}")
+        result.held.append(f"the earlier {source} lacks {listed(unknown)}")
     elif [r for r in earlier if r in entries] != list(entries):
-        result.held.append("the earlier PDF has a different order")
+        result.held.append(f"the earlier {source} has a different order")
     if result.held:
         return entries
     for reference in entries:
         now, before = (best_value(source[reference]["names"])[0] for source in (entries, earlier))
         if now != before:
-            result.notes.append(f"{reference}: named {now!r} here and {before!r} in the earlier PDF")
+            result.notes.append(f"{reference}: named {now!r} here and {before!r} in the earlier {source}")
     return {reference: entries.get(reference, entry) for reference, entry in earlier.items()}
 
 
@@ -412,10 +442,11 @@ def check_override(override):
 
 
 def build_framework(rows, sheet, override=None, earlier=None, text_allowed=False, problems=(),
-                    earlier_problems=()):
+                    earlier_problems=(), published=None):
     """Merge one PDF's rows with the spreadsheet's {reference: [SCF control]}.
 
     earlier: an earlier release's rows, used only when the override names a supplement and this PDF needs it.
+    published: (version, framework) from an earlier list of ours, used in the same case when there is no earlier PDF.
     """
     override = override or {}
     check_override(override)
@@ -437,15 +468,19 @@ def build_framework(rows, sheet, override=None, earlier=None, text_allowed=False
     if missing and not (repair and set(missing) == set(repair["missing"])):
         result.held.append(f"the PDF lacks mapped references, {listed(missing)} (its last is {rows[-1].reference})")
     elif missing and "supplement" in override:
-        if earlier is None:
-            result.held.append("the override needs the earlier release's PDF")
-        elif earlier_problems:
+        source = "PDF" if earlier is not None else "list"
+        if earlier_problems:
             result.held += [f"earlier PDF: {problem}" for problem in earlier_problems]
-        else:
+        elif earlier is not None:
             entries = add_from_earlier(entries, collect(earlier, sheet), result)
-            still_missing = [reference for reference in missing if reference not in entries]
-            if still_missing and not result.held:
-                result.held.append(f"the earlier PDF also lacks {listed(still_missing)}")
+        elif published:
+            entries = carry_over(entries, published, repair, sheet, result)
+        else:
+            result.held.append("the override needs an earlier release's PDF, or a published list with this framework")
+        still_missing = [reference for reference in missing if reference not in entries]
+        if still_missing and not result.held:
+            result.held.append(f"the earlier {source} also lacks {listed(still_missing)}")
+            result.carried = None
     elif missing:
         entries = add_from_spreadsheet(entries, missing)
         result.complete = False
@@ -490,6 +525,8 @@ def build_framework(rows, sheet, override=None, earlier=None, text_allowed=False
             kind = "requirement"
         elif reference in kinds:
             kind = kinds[reference]["kind"]
+        elif "published" in entry and entry["unmapped"]:
+            kind = entry["published"]["kind"]
         elif is_withdrawn(*entry["names"], *entry["texts"]):
             kind = "withdrawn"
         elif reference in parents:
@@ -598,9 +635,26 @@ def write_release(folder, version, published):
     index_path.write_text(json.dumps(index, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def published_before(folder, version):
+    """(version, frameworks) of the newest list before this release, or None."""
+    def key(value):
+        return [int(part) for part in value.split(".")]
+
+    index_path = folder / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
+    newest = max((other for other in index if key(other) < key(version)), key=key, default=None)
+    return read_list(folder / index[newest]["file"]) if newest else None
+
+
+def read_list(path):
+    published = json.loads(path.read_text(encoding="utf-8"))
+    return published["scf_version"], published["frameworks"]
+
+
 def write_report(path, version, results):
     """What the reviewer needs to know about each framework, for tools/review.py."""
-    frameworks = {header: {"held": result.held, "notes": result.notes} for header, result in results.items()}
+    frameworks = {header: {"held": result.held, "notes": result.notes, "carried": result.carried}
+                  for header, result in results.items()}
     path.write_text(json.dumps({"scf_version": version, "frameworks": frameworks}, ensure_ascii=False, indent=1) + "\n",
                     encoding="utf-8")
 
@@ -614,6 +668,9 @@ def report(results):
         print(f"  {header}: {len(result.requirements)} entries, {kinds['requirement']} requirements ({unmapped} not "
               f"mapped), {kinds['heading']} headings, {kinds['withdrawn']} withdrawn, "
               f"{kinds['informational']} informational{'' if result.complete else ', INCOMPLETE'}")
+        if result.carried:
+            print(f"    carried over from the {result.carried['from']} list, last read from a PDF in "
+                  f"{result.carried['last_read']}: {', '.join(result.carried['references'])}")
         for note in result.notes:
             print(f"    note: {note}")
     print(f"\nHeld for review: {len(results) - len(published)}")
@@ -629,6 +686,8 @@ def main():
     parser.add_argument("workbook", type=Path, help="the release's SCF spreadsheet (.xlsx)")
     parser.add_argument("pdfs", type=Path, help="folder of the release's mapping PDFs (scf-strm-*.pdf)")
     parser.add_argument("--earlier-pdfs", type=Path, help="an earlier release's PDFs, for supplement overrides only")
+    parser.add_argument("--earlier-list", type=Path, help="the published list that fills a supplement override when "
+                        "there is no earlier PDF (default: the newest in requirements/ before this version)")
     parser.add_argument("--output", type=Path, default=TOOLS.parent / "requirements")
     parser.add_argument("--report", type=Path, help="also write the frameworks held and the notes to this JSON file")
     parser.add_argument("--jobs", type=int, default=6, help="worker processes (default 6)")
@@ -637,6 +696,8 @@ def main():
     frameworks = read_workbook(args.workbook, args.version)
     overrides = read_overrides(TOOLS / "overrides", frameworks)
     text_allowed = read_text_allowed(TOOLS / "text_allowed.json", frameworks)
+    published = (read_list(args.earlier_list) if args.earlier_list
+                 else published_before(TOOLS.parent / "requirements", args.version))
 
     current, earlier = {}, {}
     for framework in frameworks:
@@ -658,7 +719,9 @@ def main():
         earlier_rows, earlier_problems, _ = pdfs[earlier[header]] if header in earlier else (None, [], [])
         try:
             results[header] = build_framework(rows, framework.references, overrides.get(header), earlier_rows,
-                                              header in text_allowed, problems, earlier_problems)
+                                              header in text_allowed, problems, earlier_problems,
+                                              (published[0], published[1][header])
+                                              if published and header in published[1] else None)
         except OverrideError as error:
             raise OverrideError(f"{framework.identifier}.json: {error}") from error
         results[header].notes[:0] = notes

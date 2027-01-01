@@ -25,7 +25,7 @@ COUNTS = ("mapped", "unmapped", "heading", "withdrawn", "informational")
 
 # Notes that only count what the PDF did not print. The rest ask for a decision.
 COUNT_NOTE = re.compile(r"\d+ (names?|texts?) (unreadable|left out)|\d+ of \d+ entries have no text"
-                        r"|page \d+: skipped a row|.*: named .* in the earlier PDF$")
+                        r"|page \d+: skipped a row|.*: named .* in the earlier (PDF|list)$")
 
 
 class BuildError(Exception):
@@ -66,10 +66,16 @@ def check_list(built, version, text_allowed):
                 raise BuildError(f"{header!r} has text, but is not in text_allowed.json")
 
 
+def is_carried(value):
+    return value is None or (isinstance(value, dict) and set(value) == {"from", "last_read", "references"}
+                             and is_strings([value["from"], value["last_read"]]) and is_strings(value["references"]))
+
+
 def check_report(report, version):
     if (not isinstance(report, dict) or report.get("scf_version") != version
             or not isinstance(report.get("frameworks"), dict)
             or not all(isinstance(entry, dict) and is_strings(entry.get("held")) and is_strings(entry.get("notes"))
+                       and is_carried(entry.get("carried"))
                        for entry in report["frameworks"].values())):
         raise BuildError(f"not a build report for SCF {version}")
 
@@ -163,6 +169,10 @@ def pr_body(version, new, report, previous, old, run=None):
         if name in new["frameworks"]:
             for note in entry["notes"]:
                 (counted if COUNT_NOTE.match(note) else decide).append(f"- {code(name)}: {code(note)}")
+    carried = [f"- {code(name)}, {len(entry['carried']['references'])} entries from the {code(entry['carried']['from'])} "
+               f"list, last read from a PDF in {code(entry['carried']['last_read'])}: "
+               + ", ".join(code(reference) for reference in entry["carried"]["references"])
+               for name, entry in report["frameworks"].items() if entry.get("carried") and not entry["held"]]
     incomplete = [f"- {code(name)}" for name, framework in new["frameworks"].items() if not framework["complete"]]
     now, then = total(new), total(old) if old else None
 
@@ -180,6 +190,11 @@ def pr_body(version, new, report, previous, old, run=None):
             kind, kind.capitalize())
         lines.append(f"| {label} | " + (f"{then[kind]:,} | " if old else "") + f"{now[kind]:,} |")
     lines.append("")
+    if carried:
+        lines += ["## Carried over, not read from this release's PDFs", "",
+                  "These PDFs are still cut short, so the names and text below are our earlier list's. The mappings are "
+                  "this release's. **Check that the requirements themselves haven't changed**, and report the PDFs to "
+                  "the SCF. The override in `tools/overrides/` can go once a PDF is whole.", "", *carried, ""]
     lines += section(f"Frameworks held: {len(held)}",
                      [f"- {code(name)}: {'; '.join(code(reason) for reason in dict.fromkeys(reasons))}"
                       for name, reasons in held.items()], "None.")
