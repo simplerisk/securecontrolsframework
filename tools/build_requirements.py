@@ -110,10 +110,22 @@ def split_references(cell):
     return list(dict.fromkeys(line for line in lines if line))
 
 
+def is_version(printed, version):
+    """Whether a sheet or PDF marked with this version belongs to the release. 2026.1.1 kept the mark 2026.1."""
+    return version == printed or version.startswith(f"{printed}.")
+
+
+def controls_sheet(names, version):
+    sheets = [name for name in names if re.fullmatch(r"SCF \d{4}(\.\d+)+", name)]
+    if len(sheets) != 1 or not is_version(sheets[0].removeprefix("SCF "), version):
+        raise ValueError(f"expected one controls sheet for SCF {version}, found {sheets}")
+    return sheets[0]
+
+
 def read_workbook(path, version):
     """Every framework column of the SCF spreadsheet, in the order of its Focal Documents sheet."""
     book = openpyxl.load_workbook(path, read_only=True, data_only=True)
-    controls = book[f"SCF {version}"].iter_rows(values_only=True)
+    controls = book[controls_sheet(book.sheetnames, version)].iter_rows(values_only=True)
     headers = [column_header(value) for value in next(controls)]
     controls = list(controls)
     number = headers.index("SCF #")
@@ -215,7 +227,8 @@ def read_tables(pages):
                     columns = [0] + [next((i for i, title in enumerate(titles) if title.startswith(start)), None)
                                      for start in ("FDE Name", "Focal Document Element", "STRM Relationship")]
                     if None in columns:
-                        problems.append(f"page {page_number}: unexpected columns {titles}")
+                        # Not quoted, because requirement text can print over the titles and these notes are public.
+                        problems.append(f"page {page_number}: a column title is missing or can't be read")
                         columns = None
                     has_requirements = columns is not None
                     continue
@@ -398,10 +411,11 @@ def check_override(override):
         raise OverrideError(f"kind must be one of {KINDS}")
 
 
-def build_framework(rows, sheet, override=None, earlier=None, text_allowed=False, problems=()):
+def build_framework(rows, sheet, override=None, earlier=None, text_allowed=False, problems=(),
+                    earlier_problems=()):
     """Merge one PDF's rows with the spreadsheet's {reference: [SCF control]}.
 
-    earlier: an earlier release's rows, used only when the override names a supplement.
+    earlier: an earlier release's rows, used only when the override names a supplement and this PDF needs it.
     """
     override = override or {}
     check_override(override)
@@ -425,6 +439,8 @@ def build_framework(rows, sheet, override=None, earlier=None, text_allowed=False
     elif missing and "supplement" in override:
         if earlier is None:
             result.held.append("the override needs the earlier release's PDF")
+        elif earlier_problems:
+            result.held += [f"earlier PDF: {problem}" for problem in earlier_problems]
         else:
             entries = add_from_earlier(entries, collect(earlier, sheet), result)
             still_missing = [reference for reference in missing if reference not in entries]
@@ -489,7 +505,11 @@ def build_framework(rows, sheet, override=None, earlier=None, text_allowed=False
                 duties = [value for value in (*entry["names"], *entry["texts"])
                           if value and not NO_TEXT.fullmatch(value)]
             if duties:
-                result.notes.append(f"{reference}: heading that may state an obligation: {max(duties, key=len)!r}")
+                wording = max(duties, key=len)
+                # The notes of an automatic build are public, so they may quote only what the list may publish.
+                public = text_allowed or wording in (*entry["names"], *entry["cut_names"])
+                result.notes.append(f"{reference}: heading that may state an obligation: "
+                                    + (repr(wording) if public else "read it in the PDF, its text isn't published"))
         result.requirements.append({
             "reference": reference,
             "kind": kind,
@@ -578,6 +598,13 @@ def write_release(folder, version, published):
     index_path.write_text(json.dumps(index, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def write_report(path, version, results):
+    """What the reviewer needs to know about each framework, for tools/review.py."""
+    frameworks = {header: {"held": result.held, "notes": result.notes} for header, result in results.items()}
+    path.write_text(json.dumps({"scf_version": version, "frameworks": frameworks}, ensure_ascii=False, indent=1) + "\n",
+                    encoding="utf-8")
+
+
 def report(results):
     published = {header: result for header, result in results.items() if not result.held}
     print(f"Published {len(published)} of {len(results)} frameworks")
@@ -603,6 +630,7 @@ def main():
     parser.add_argument("pdfs", type=Path, help="folder of the release's mapping PDFs (scf-strm-*.pdf)")
     parser.add_argument("--earlier-pdfs", type=Path, help="an earlier release's PDFs, for supplement overrides only")
     parser.add_argument("--output", type=Path, default=TOOLS.parent / "requirements")
+    parser.add_argument("--report", type=Path, help="also write the frameworks held and the notes to this JSON file")
     parser.add_argument("--jobs", type=int, default=6, help="worker processes (default 6)")
     args = parser.parse_args()
 
@@ -627,17 +655,16 @@ def main():
             results[header] = Result(held=[f"no PDF ({framework.pdf_file})"])
             continue
         rows, problems, notes = pdfs[current[header]]
-        earlier_rows = None
-        if header in earlier:
-            earlier_rows, earlier_problems, _ = pdfs[earlier[header]]
-            problems = problems + [f"earlier PDF: {problem}" for problem in earlier_problems]
+        earlier_rows, earlier_problems, _ = pdfs[earlier[header]] if header in earlier else (None, [], [])
         try:
             results[header] = build_framework(rows, framework.references, overrides.get(header), earlier_rows,
-                                              header in text_allowed, problems)
+                                              header in text_allowed, problems, earlier_problems)
         except OverrideError as error:
             raise OverrideError(f"{framework.identifier}.json: {error}") from error
         results[header].notes[:0] = notes
 
+    if args.report:
+        write_report(args.report, args.version, results)
     write_release(args.output, args.version, report(results))
 
 

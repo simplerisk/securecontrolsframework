@@ -1,0 +1,194 @@
+# Builds the requirement list of each new SCF release and proposes it in a draft pull request.
+# Nothing here merges: merging publishes the list to SimpleRisk users. See tools/README.md.
+#
+# The build job handles downloaded files, so it can only read. The jobs that can write never
+# download from the SCF, and check the build's files before using them.
+name: Requirement lists
+
+on:
+  schedule:
+    - cron: "23 14 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "SCF version, for example 2026.4. Leave empty for the latest release."
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: requirement-lists
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  detect:
+    name: Look for a new SCF release
+    if: github.repository == 'simplerisk/securecontrolsframework'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.detect.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: detect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh api "repos/securecontrolsframework/securecontrolsframework/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          branches=$(gh api --paginate "repos/$GITHUB_REPOSITORY/branches?per_page=100" --jq '.[].name')
+          python3 tools/find_release.py detect "$RUNNER_TEMP/releases.json" \
+            --version "$VERSION" --branches "$branches" --current "$GITHUB_REF_NAME" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  build:
+    name: Build the list
+    needs: detect
+    if: needs.detect.outputs.version != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330 # the build needs up to 5 hours of processor time over 4 cores, and GitHub stops a job at 6 hours
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.detect.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Output goes to build.log, because it quotes the SCF's files and a log line can be a command to the runner.
+      - name: Test the tools
+        run: |
+          mkdir "$RUNNER_TEMP/built"
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet -r tools/requirements.txt
+          "$RUNNER_TEMP/venv/bin/python" -m pytest tools/tests 2>&1 | tee "$RUNNER_TEMP/built/build.log"
+      - name: Download the spreadsheet and mapping PDFs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/securecontrolsframework/securecontrolsframework/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          "$RUNNER_TEMP/venv/bin/python" tools/find_release.py fetch "$VERSION" "$RUNNER_TEMP/releases.json" \
+            "$RUNNER_TEMP/scf" > "$RUNNER_TEMP/built/build.log" 2>&1
+      - name: Build
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" tools/build_requirements.py "$VERSION" "$RUNNER_TEMP/scf/scf.xlsx" \
+            "$RUNNER_TEMP/scf/pdfs" --earlier-pdfs "$RUNNER_TEMP/scf/earlier" --jobs "$(nproc)" \
+            --output "$RUNNER_TEMP/built" --report "$RUNNER_TEMP/built/report.json" >> "$RUNNER_TEMP/built/build.log" 2>&1
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: built
+          path: ${{ runner.temp }}/built
+          retention-days: 30
+
+  propose:
+    name: Open a draft pull request
+    needs: [detect, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      compare: ${{ steps.push.outputs.compare }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.detect.outputs.version }}
+      BRANCH: requirement-list-${{ needs.detect.outputs.version }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: built
+          path: ${{ runner.temp }}/built
+      - name: Check the build and describe it
+        run: |
+          python3 tools/review.py accept "$VERSION" "$RUNNER_TEMP/built" "$RUNNER_TEMP/body.md" --run "$RUN_URL"
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Push the branch
+        id: push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          git switch -C "$BRANCH"
+          git add "requirements/$VERSION.json" requirements/index.json
+          git diff --cached --quiet || git commit --quiet -m "Add the requirement list for SCF $VERSION"
+          git push origin "HEAD:refs/heads/$BRANCH" # never forced, so nobody's commits are lost
+          echo "compare=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1" >> "$GITHUB_OUTPUT"
+      - name: Open or update the draft pull request
+        run: |
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh api --silent --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -F "body=@$RUNNER_TEMP/body.md"
+          else
+            gh pr create --draft --base main --head "$BRANCH" --title "Add the requirement list for SCF $VERSION" \
+              --body-file "$RUNNER_TEMP/body.md"
+          fi
+
+  report-failure:
+    name: Open or update the issue
+    needs: [detect, build, propose]
+    if: always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: The SCF requirement list needs attention
+      VERSION: ${{ needs.detect.outputs.version }}
+      COMPARE: ${{ needs.propose.outputs.compare }}
+      DETECT: ${{ needs.detect.result }}
+      BUILD: ${{ needs.build.result }}
+      PROPOSE: ${{ needs.propose.result }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true # there is none when the build never started
+        with:
+          name: built
+          path: ${{ runner.temp }}/built
+      - run: |
+          failed=()
+          for job in DETECT BUILD PROPOSE; do
+            case "${!job}" in failure | cancelled) failed+=("${job,,}: ${!job}") ;; esac
+          done
+          python3 tools/review.py issue "$RUNNER_TEMP/issue.md" --version "$VERSION" --log "$RUNNER_TEMP/built/build.log" \
+            --run "$RUN_URL" --compare "$COMPARE" --failed "${failed[@]}"
+          number=$(gh issue list --state open --author "app/github-actions" --limit 100 --json number,title \
+            --jq "[.[] | select(.title == env.TITLE)][0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/issue.md"
+          else
+            gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md"
+          fi
+
+  # GitHub turns off a public repository's schedules after 60 days without activity, and the SCF releases about
+  # every 90. Enabling the workflow again is meant to restart that count. This job runs nothing else.
+  stay-scheduled:
+    name: Keep the schedule on
+    if: github.event_name == 'schedule' && github.repository == 'simplerisk/securecontrolsframework'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --silent --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/requirement-lists.yml/enable"
