@@ -1,0 +1,20 @@
+{
+  "framework": "APAC Malaysia PDPA 2010",
+  "names": {
+    "107": {
+      "name": null,
+      "reason": "The PDF runs the name into the text column, so this is only the start of a sentence"
+    },
+    "145": {
+      "name": null,
+      "reason": "The PDF runs the name into the text column, so this is only the start of a sentence"
+    }
+  },
+  "headings": {
+    "23(2)": "Binds a data user forum that writes a code",
+    "24(2)": "Binds the supervisory authority, not the organization",
+    "41(1)(b)": "An exception",
+    "45(2)(f)": "An exception",
+    "139": "Protects officials from legal action"
+  }
+}

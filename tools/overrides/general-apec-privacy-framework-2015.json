@@ -1,0 +1,9 @@
+{
+  "framework": "APEC Privacy Framework 2015",
+  "kinds": {
+    "8-1": {
+      "kind": "requirement",
+      "reason": "Requires access and correction; its sub-items are only the exceptions"
+    }
+  }
+}

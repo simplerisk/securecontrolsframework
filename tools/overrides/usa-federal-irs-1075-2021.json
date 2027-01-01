@@ -1,0 +1,47 @@
+{
+  "framework": "USA Federal IRS 1075",
+  "kinds": {
+    "1.6.2": {
+      "kind": "requirement",
+      "reason": "Agencies must facilitate the review and get management approval beforehand"
+    },
+    "1.7.1.1": {
+      "kind": "requirement",
+      "reason": "The agency must notify Safeguards when it no longer needs the information"
+    },
+    "1.8.3": {
+      "kind": "requirement",
+      "reason": "The agency must notify Safeguards of an incident at once, in an encrypted report, and cooperate"
+    },
+    "1.9.5": {
+      "kind": "requirement",
+      "reason": "Agencies must list re-disclosure agreements every year and supply copies within 30 days"
+    },
+    "2.E.5.1": {
+      "kind": "requirement",
+      "reason": "The agency must update and submit its corrective action plan twice a year"
+    },
+    "2.F.3": {
+      "kind": "requirement",
+      "reason": "Sets how paper and electronic tax information must be destroyed and checked"
+    },
+    "2.F.4": {
+      "kind": "requirement",
+      "reason": "Disposal must be legally authorized and witnessed by an agency employee"
+    },
+    "3.3.1": {
+      "kind": "requirement",
+      "reason": "An agency using cloud services must meet every requirement of the publication"
+    },
+    "2.E.6": {
+      "kind": "requirement",
+      "reason": "Agencies must give the notice period stated here"
+    }
+  },
+  "headings": {
+    "1.3": "Describes the IRS transfer service; its sub-items list the file types",
+    "1.6": "Describes how the IRS reviews agencies",
+    "1.7.2": "A power of the IRS",
+    "2.E.4": "Its sub-items repeat the yearly report"
+  }
+}

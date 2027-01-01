@@ -1,0 +1,16 @@
+{
+  "framework": "USA Federal DOC Data Privacy Framework",
+  "kinds": {
+    "II.7.a": {
+      "kind": "requirement",
+      "reason": "The organization must have mechanisms for compliance, recourse and consequences"
+    },
+    "III.6.b": {
+      "kind": "requirement",
+      "reason": "The submission is a duty in itself; its sub-items only say what goes in it"
+    }
+  },
+  "headings": {
+    "III.10.a.ii": "A duty of the EU data controller, not the participating organization"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "framework": "ISO 27018 2025",
+  "kinds": {
+    "1": {
+      "kind": "informational",
+      "reason": "Titled Scope: says what the standard covers"
+    },
+    "2": {
+      "kind": "informational",
+      "reason": "Titled Normative references: a list of other standards"
+    },
+    "3": {
+      "kind": "informational",
+      "reason": "Terms and definitions"
+    },
+    "4.1": {
+      "kind": "informational",
+      "reason": "Describes how the standard is laid out"
+    },
+    "4.2": {
+      "kind": "informational",
+      "reason": "Describes how the standard is laid out"
+    }
+  }
+}

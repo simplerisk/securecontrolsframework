@@ -1,0 +1,9 @@
+{
+  "framework": "USA Federal TSA 1580/82-2022-01",
+  "kinds": {
+    "IV.B": {
+      "kind": "requirement",
+      "reason": "This information must be protected as the regulation says; its sub-items only name it"
+    }
+  }
+}

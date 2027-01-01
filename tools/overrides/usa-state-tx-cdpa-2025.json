@@ -1,0 +1,21 @@
+{
+  "framework": "USA Texas CDPA 2025",
+  "kinds": {
+    "541.055(a)": {
+      "kind": "requirement",
+      "reason": "The controller must offer two or more ways to submit requests"
+    },
+    "541.102(a)": {
+      "kind": "requirement",
+      "reason": "The notice is a duty in itself; its sub-items only say what goes in it"
+    },
+    "541.105(a)": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    }
+  },
+  "headings": {
+    "541.154": "A duty of the attorney general",
+    "541.202(a)(4)": "A permission"
+  }
+}

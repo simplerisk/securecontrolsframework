@@ -1,0 +1,32 @@
+{
+  "framework": "EMEA EU Cyber Resiliency Act 2024",
+  "kinds": {
+    "Article 14(7)": {
+      "kind": "requirement",
+      "reason": "The manufacturer must notify through the single platform, to the right national team"
+    },
+    "Article 18(3)": {
+      "kind": "requirement",
+      "reason": "The authorised representative must do the mandate's tasks and show it on request"
+    },
+    "Article 63(1)": {
+      "kind": "requirement",
+      "reason": "All parties must keep information confidential; its sub-items are only examples of what to protect"
+    },
+    "Article 32(2)": {
+      "kind": "requirement",
+      "reason": "The product must go through a conformity assessment; its sub-items are only the permitted procedures"
+    },
+    "Article 32(4)": {
+      "kind": "requirement",
+      "reason": "The product must go through a conformity assessment; its sub-items are only the permitted procedures"
+    }
+  },
+  "headings": {
+    "Article 9(1)": "A duty of the Commission",
+    "Article 16(2)": "A duty of the national response team",
+    "Article 39(6)": "A duty of conformity assessment bodies, which certify others",
+    "Article 54(6)": "A duty of the market surveillance authority",
+    "Article 27(2)": "Binds the Commission"
+  }
+}

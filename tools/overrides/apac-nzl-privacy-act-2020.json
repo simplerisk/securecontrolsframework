@@ -1,0 +1,9 @@
+{
+  "framework": "APAC New Zealand Privacy Act of 2020",
+  "kinds": {
+    "4.1.58(2)": {
+      "kind": "requirement",
+      "reason": "The agency must use the way the requestor prefers; its sub-items are only the exceptions"
+    }
+  }
+}

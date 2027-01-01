@@ -1,0 +1,17 @@
+{
+  "framework": "Americas Canada ITSP-10-171 2025",
+  "kinds": {
+    "03.01.01.F": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "03.01.01.G": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "03.01.01.D": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    }
+  }
+}

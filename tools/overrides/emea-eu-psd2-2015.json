@@ -1,0 +1,30 @@
+{
+  "framework": "EMEA EU PSD2 2015",
+  "kinds": {
+    "19(6)": {
+      "kind": "requirement",
+      "reason": "The institution must tell the authority before outsourcing and must not weaken its controls"
+    },
+    "10(1)": {
+      "kind": "requirement",
+      "reason": "The payment institution must safeguard customer funds; its sub-items only say how"
+    },
+    "18(4)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "65(1)": {
+      "kind": "requirement",
+      "reason": "The provider must confirm at once that funds are available; its sub-items are only the conditions"
+    },
+    "7": {
+      "kind": "requirement",
+      "reason": "The payment institution must hold starting capital; its sub-items are only the amounts"
+    }
+  },
+  "headings": {
+    "23(1)": "A duty of member states",
+    "35(1)": "A duty of member states, then introduces a list whose sub-items hold the content",
+    "13(1)": "Binds the competent authority"
+  }
+}

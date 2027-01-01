@@ -1,0 +1,12 @@
+{
+  "framework": "USA Montana CDPA 2025",
+  "kinds": {
+    "30-14-2808(4)": {
+      "kind": "requirement",
+      "reason": "The controller must act on consumer requests; its sub-items only say how"
+    }
+  },
+  "headings": {
+    "30-14-2811(2)(a)": "Its sub-items say which processing is barred, so it does not stand alone"
+  }
+}

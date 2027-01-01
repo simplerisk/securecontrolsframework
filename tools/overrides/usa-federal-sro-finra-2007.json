@@ -1,0 +1,92 @@
+{
+  "framework": "USA Federal FINRA Cybersecurity Rules",
+  "kinds": {
+    "3110(a)": {
+      "kind": "requirement",
+      "reason": "Members need a system for supervising their people"
+    },
+    "3110(b)(4)": {
+      "kind": "requirement",
+      "reason": "Procedures must say how correspondence is reviewed, and fit the business"
+    },
+    "3110(c)(1)": {
+      "kind": "requirement",
+      "reason": "Each member must review its businesses every year and keep a record"
+    },
+    "3110(c)(2)": {
+      "kind": "requirement",
+      "reason": "Inspections must be written up and the reports kept for three years"
+    },
+    "3310": {
+      "kind": "requirement",
+      "reason": "Members need a documented program that a senior manager signs off"
+    },
+    "4370(c)": {
+      "kind": "requirement",
+      "reason": "The plan must explain any category left out and cover reliance on others"
+    },
+    "248.7(a)(1)": {
+      "kind": "requirement",
+      "reason": "A clear opt out notice must be given to each consumer"
+    },
+    "248.9(e)": {
+      "kind": "requirement",
+      "reason": "Customers must be able to keep the notices or get them later"
+    },
+    "248.201(c)": {
+      "kind": "requirement",
+      "reason": "Covered accounts must be identified periodically with a risk assessment"
+    },
+    "248.202(c)": {
+      "kind": "requirement",
+      "reason": "Card issuers must have procedures to check address changes before issuing a card"
+    },
+    "248.4(a)": {
+      "kind": "requirement",
+      "reason": "The privacy notice is a duty in itself; its sub-items only say who gets it and when"
+    },
+    "248.8(a)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "248.10(a)(1)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "3110(b)(6)": {
+      "kind": "requirement",
+      "reason": "The written procedures must describe how the firm supervises"
+    },
+    "3110(d)(3)": {
+      "kind": "requirement",
+      "reason": "The member must file signed reports; its sub-items are the deadlines and contents"
+    },
+    "3120(a)": {
+      "kind": "requirement",
+      "reason": "The member must name principals to run its supervisory controls"
+    },
+    "4530(a)": {
+      "kind": "requirement",
+      "reason": "Sets the deadline for reports to the regulator; its sub-items are the events to report"
+    },
+    "3110(d)(1)": {
+      "kind": "requirement",
+      "reason": "The member must have a process to review trades; its sub-items only say whose trades"
+    },
+    "1220(b)(3)(A)(i)": {
+      "kind": "requirement",
+      "reason": "Operations staff must be registered; its sub-items only say which staff"
+    },
+    "3310(f)": {
+      "kind": "requirement",
+      "reason": "The program must check customers on an ongoing basis; its sub-items are only part of what that takes"
+    }
+  },
+  "headings": {
+    "248.4(b)": "When no notice is needed",
+    "248.6(b)": "An exception, not a duty",
+    "248.9(c)(1)": "When a notice counts as received",
+    "248.11(b)(1)": "Its list says what it covers, so it does not stand alone",
+    "248.11(d)": "Its list says what it covers, so it does not stand alone"
+  }
+}

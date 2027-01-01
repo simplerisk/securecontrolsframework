@@ -1,0 +1,9 @@
+{
+  "framework": "SCF DPMP 2026",
+  "incomplete": {
+    "reason": "The PDF has no row for 1.11, which the spreadsheet maps",
+    "missing": [
+      "1.11"
+    ]
+  }
+}

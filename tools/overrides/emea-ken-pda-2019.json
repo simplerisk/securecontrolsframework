@@ -1,0 +1,12 @@
+{
+  "framework": "EMEA Kenya DPA 2019",
+  "kinds": {
+    "VI.48": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    }
+  },
+  "headings": {
+    "IV.38(5)": "An exception"
+  }
+}

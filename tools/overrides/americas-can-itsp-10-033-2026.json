@@ -1,0 +1,36 @@
+{
+  "framework": "Americas Canada ITSP-10-033 2026",
+  "headings": {
+    "SC-401.C": "Introduces a list; its sub-items hold the content"
+  },
+  "kinds": {
+    "AC-02.H": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "AC-03(09)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "AC-20(01)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "PS-06(02)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "SI-04.C": {
+      "kind": "requirement",
+      "reason": "Monitoring is a duty in itself; its sub-items only say where"
+    },
+    "AC-02.I": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "IR-08.A": {
+      "kind": "requirement",
+      "reason": "The organization must have this plan; its sub-items only say what goes in it"
+    }
+  }
+}

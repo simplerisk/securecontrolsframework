@@ -1,0 +1,13 @@
+{
+  "framework": "USA Vermont Act 171 2018",
+  "kinds": {
+    "2433(a)(2)": {
+      "kind": "requirement",
+      "reason": "Bars this use of brokered data; its sub-items are only the purposes"
+    },
+    "2480b(a)": {
+      "kind": "requirement",
+      "reason": "The agency must disclose the consumer's information on request; its sub-items are only examples"
+    }
+  }
+}

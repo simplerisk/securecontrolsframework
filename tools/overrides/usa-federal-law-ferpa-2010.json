@@ -1,0 +1,25 @@
+{
+  "framework": "USA Federal Law FERPA",
+  "kinds": {
+    "1232g(b)(1)": {
+      "kind": "requirement",
+      "reason": "The institution must not release education records without the parents' written consent"
+    },
+    "1232h(c)(2)(A)": {
+      "kind": "requirement",
+      "reason": "The agency must notify parents of its policies"
+    },
+    "1232g(b)(2)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "1232h(c)(1)": {
+      "kind": "requirement",
+      "reason": "The agency must adopt policies together with parents; its sub-items only say what they cover"
+    }
+  },
+  "headings": {
+    "1232g(a)(1)(C)": "An exception",
+    "1232g(a)(1)(D)": "A right of the student, and its limits"
+  }
+}

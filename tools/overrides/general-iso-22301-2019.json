@@ -1,0 +1,13 @@
+{
+  "framework": "ISO 22301 2019",
+  "kinds": {
+    "1": {
+      "kind": "informational",
+      "reason": "Titled Scope: says what the standard covers"
+    },
+    "2": {
+      "kind": "informational",
+      "reason": "Titled Normative references: a list of other standards"
+    }
+  }
+}

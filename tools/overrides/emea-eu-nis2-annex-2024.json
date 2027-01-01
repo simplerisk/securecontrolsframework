@@ -1,0 +1,9 @@
+{
+  "framework": "EMEA EU NIS2 Annex 2024",
+  "kinds": {
+    "3.5.3": {
+      "kind": "requirement",
+      "reason": "Communication plans are a duty in themselves; its sub-items only say with whom"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "framework": "MITRE ATT&CK 16",
+  "parents": {
+    "kind": "requirement",
+    "reason": "A technique with sub-techniques is a technique in its own right, not a heading"
+  }
+}

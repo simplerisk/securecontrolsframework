@@ -1,0 +1,12 @@
+{
+  "framework": "USA Illinois BIPA 2008",
+  "headings": {
+    "20(a)": "A right to sue"
+  },
+  "kinds": {
+    "15(b)": {
+      "kind": "requirement",
+      "reason": "Bars collecting biometric data; its sub-items are only the conditions"
+    }
+  }
+}

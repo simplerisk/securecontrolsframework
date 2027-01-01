@@ -1,0 +1,25 @@
+{
+  "framework": "APAC Singapore PDPA 2012",
+  "kinds": {
+    "4.2.18": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "4.2.20(4)": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "5.21(3)": {
+      "kind": "requirement",
+      "reason": "Bars giving this information; its sub-items are only the conditions"
+    },
+    "9.3.44": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    }
+  },
+  "headings": {
+    "4.1.17(2)(b)": "A permission",
+    "5.22(2)": "Its list says what it covers, so it does not stand alone"
+  }
+}

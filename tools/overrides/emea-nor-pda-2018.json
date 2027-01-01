@@ -1,0 +1,16 @@
+{
+  "framework": "EMEA Norway DPA 2018",
+  "kinds": {
+    "11": {
+      "kind": "requirement",
+      "reason": "Registers of convictions may be kept only under public authority supervision, and research use needs consultation"
+    }
+  },
+  "headings": {
+    "2": "Scope of the law",
+    "3": "Scope of the law",
+    "4": "Scope of the law",
+    "17": "Exceptions to data subjects' rights",
+    "20": "Describes the supervisory authority"
+  }
+}

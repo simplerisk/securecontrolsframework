@@ -1,0 +1,17 @@
+{
+  "framework": "NIST 800-171 R3",
+  "kinds": {
+    "03.01.01.f": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "03.01.01.g": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "03.01.01.d": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    }
+  }
+}

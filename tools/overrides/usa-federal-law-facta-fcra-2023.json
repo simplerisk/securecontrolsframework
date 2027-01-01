@@ -1,0 +1,144 @@
+{
+  "framework": "USA Federal Law FACTA & FCRA",
+  "kinds": {
+    "605A(i)(3)(C)": {
+      "kind": "requirement",
+      "reason": "The agency must keep a freeze until the consumer asks, then remove it free of charge"
+    },
+    "605A(j)(4)(C)": {
+      "kind": "requirement",
+      "reason": "The agency must keep a freeze until it is asked to remove it, then do so free of charge"
+    },
+    "607(e)(1)": {
+      "kind": "requirement",
+      "reason": "Bars buying a report for resale; its sub-items are only the conditions"
+    },
+    "612(c)": {
+      "kind": "requirement",
+      "reason": "The agency must give one free disclosure a year; its sub-items are only the conditions"
+    },
+    "604(a)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "604(b)(1)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "604(b)(2)(A)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "604(b)(3)(B)(i)": {
+      "kind": "requirement",
+      "reason": "The notice is a duty in itself; its sub-items only say what goes in it"
+    },
+    "604(c)(1)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "604(f)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "604(g)(1)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "605A(e)": {
+      "kind": "requirement",
+      "reason": "The agency must treat a referral like a request from the consumer"
+    },
+    "605A(i)(2)(A)": {
+      "kind": "requirement",
+      "reason": "The agency must place the freeze free of charge; its sub-items are only the deadlines"
+    },
+    "605A(i)(3)(A)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "605A(j)(2)(A)": {
+      "kind": "requirement",
+      "reason": "The agency must place the freeze free of charge; its sub-items are only the deadlines"
+    },
+    "605A(j)(4)(A)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "605A(k)(2)": {
+      "kind": "requirement",
+      "reason": "The agency must offer free credit monitoring; its sub-items are only the conditions"
+    },
+    "605B(a)": {
+      "kind": "requirement",
+      "reason": "The agency must block the information within the deadline; its sub-items are only the conditions"
+    },
+    "605B(b)": {
+      "kind": "requirement",
+      "reason": "The notice is a duty in itself; its sub-items only say what goes in it"
+    },
+    "605B(d)(2)": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "606(a)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "606(d)(4)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "607(e)(2)(A)": {
+      "kind": "requirement",
+      "reason": "The reseller must have procedures that limit resale to permitted purposes"
+    },
+    "607(e)(3)": {
+      "kind": "requirement",
+      "reason": "Bars disclosure of the end user; its sub-items are only the conditions"
+    },
+    "609(e)(1)": {
+      "kind": "requirement",
+      "reason": "The business must give records to the victim; its sub-items only say who else may ask for them"
+    },
+    "609(f)(1)": {
+      "kind": "requirement",
+      "reason": "The agency must give the consumer a statement and a notice; its sub-items only say what goes in the notice"
+    },
+    "624(a)(1)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "605A(i)(6)(A)": {
+      "kind": "requirement",
+      "reason": "The agency must have a web page for this; its sub-items only say what it offers"
+    },
+    "615(d)(1)": {
+      "kind": "requirement",
+      "reason": "The statement is a duty in itself; its sub-items only say what goes in it"
+    }
+  },
+  "headings": {
+    "604(e)(2)": "A step for the consumer",
+    "604(e)(4)(B)": "Introduces a list of when an election takes effect",
+    "605(d)": "A title",
+    "607(d)(1)": "Introduces a list; its sub-items hold the content",
+    "609(a)": "Introduces a list; its sub-items hold the content",
+    "609(c)(2)": "Introduces a list; its sub-items hold what the agency must give",
+    "610(b)(2)": "A choice for the consumer",
+    "611(a)(5)(B)(iii)": "Introduces a list; its sub-items hold the content",
+    "611(a)(8)": "An exception, whose conditions are its sub-items",
+    "604(b)(2)(C)": "Scope of another paragraph",
+    "604(b)(3)(C)": "Scope of another paragraph",
+    "604(c)(2)": "Its list says what it covers, so it does not stand alone",
+    "605(a)": "Its list says what it covers, so it does not stand alone",
+    "609(g)(1)(E)": "An exception",
+    "611(a)(5)(A)": "Its list says what it covers, so it does not stand alone",
+    "615(e)(1)(C)": "Binds the regulators that write the rules",
+    "615(h)(3)": "An exception",
+    "623(a)(1)(E)(i)": "A right of the consumer",
+    "623(a)(8)(F)(i)": "An exception",
+    "623(b)(1)(E)": "Its list says what it covers, so it does not stand alone",
+    "629": "Binds the regulator that writes the rules"
+  }
+}

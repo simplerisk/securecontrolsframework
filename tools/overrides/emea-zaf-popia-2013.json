@@ -1,0 +1,26 @@
+{
+  "framework": "EMEA South Africa POPIA 2013",
+  "headings": {
+    "10.94(1)": "A duty of the regulator",
+    "10.77(1)": "Binds the supervisory authority, not the organization",
+    "10.90(6)": "Binds the supervisory authority, not the organization"
+  },
+  "kinds": {
+    "3.B.32(5)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "8.69(1)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "8.69(3)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "8.70(1)": {
+      "kind": "requirement",
+      "reason": "The person must be told in time and at no cost; its sub-items only say what about"
+    }
+  }
+}
