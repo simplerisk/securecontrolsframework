@@ -350,6 +350,87 @@ def test_supplement_that_still_leaves_a_gap_is_held():
     assert "SR-99" in build([row("SR-1"), row("SR-2")], sheet, override=override, earlier=EARLIER).held[0]
 
 
+LISTED = {"supplement": {**SUPPLEMENT["supplement"], "last_read": "2026.3"}}
+SHEET = {"SR-1": ["A-1"], "SR-2": ["A-2"], "SR-3": ["A-3"], "SR-10": ["A-9"]}
+
+
+def published(*entries, complete=True):
+    return "2026.4", {"complete": complete, "requirements": [
+        {"reference": reference, "kind": kind, "name": name, "text": text, "scf_controls": controls}
+        for reference, kind, name, text, controls in entries]}
+
+
+LIST = published(("SR-1", "requirement", "One", "First.", ["OLD-1"]), ("SR-2", "requirement", "Two", None, ["OLD-2"]),
+                 ("SR-10", "requirement", "Ten ", "Keep  ten.", ["OLD-9"]), ("SR-3", "requirement", None, None, ["OLD-3"]),
+                 ("SR-4", "informational", "Four", None, []), ("SR-5", "withdrawn", "Five", None, []))
+CUT = [row("SR-1", "One", "First now."), row("SR-2", "Two")]
+
+
+def test_a_published_list_fills_the_end_of_a_pdf_that_is_cut_short():
+    result = build(CUT, SHEET, override=LISTED, published=LIST, text_allowed=True)
+    assert not result.held and result.complete
+    assert references(result) == ["SR-1", "SR-2", "SR-10", "SR-3", "SR-4", "SR-5"]
+    assert by_reference(result, "SR-1")["text"] == "First now."
+    assert by_reference(result, "SR-10") == {"reference": "SR-10", "kind": "requirement", "name": "Ten ",
+                                             "text": "Keep  ten.", "scf_controls": ["A-9"]}
+    assert by_reference(result, "SR-3")["name"] is None
+    assert kinds(result)["SR-4"] == "informational" and kinds(result)["SR-5"] == "withdrawn"
+    assert result.carried == {"from": "2026.4", "last_read": "2026.3", "references": ["SR-10", "SR-3", "SR-4", "SR-5"]}
+
+
+def test_carried_text_still_needs_permission():
+    result = build(CUT, SHEET, override=LISTED, published=LIST)
+    assert all(requirement["text"] is None for requirement in result.requirements)
+
+
+def test_carried_entries_follow_the_new_mappings():
+    mapped = build(CUT, {**SHEET, "SR-4": ["A-4"]}, published=LIST, override={
+        "supplement": {**LISTED["supplement"], "missing": ["SR-10", "SR-3", "SR-4"]}})
+    assert by_reference(mapped, "SR-4")["kind"] == "requirement" and by_reference(mapped, "SR-4")["scf_controls"] == ["A-4"]
+    sheet = {reference: controls for reference, controls in SHEET.items() if reference != "SR-3"}
+    unmapped = build(CUT, sheet, published=LIST, override={"supplement": {**LISTED["supplement"], "missing": ["SR-10"]}})
+    assert by_reference(unmapped, "SR-3")["scf_controls"] == []
+    assert any(note.startswith("SR-3: mapped in 2026.4 and no longer") for note in unmapped.notes)
+
+
+def test_a_published_list_is_used_only_as_approved():
+    def held(rows=CUT, sheet=SHEET, override=LISTED, source=LIST):
+        result = build(rows, sheet, override=override, published=source)
+        assert result.carried is None and not result.requirements
+        return result.held[0]
+    assert "lacks mapped references" in held(override=None)
+    assert "lacks mapped references" in held(sheet={**SHEET, "SR-5": ["A-5"]})
+    assert "last_read" in held(override=SUPPLEMENT)
+    assert "order" in held(rows=CUT[::-1])
+    assert "SR-2.5" in held(rows=[*CUT, gap("SR-2.5")])
+    assert "before the end" in held(rows=[*CUT, row("SR-4")])
+    assert "also lacks" in held(source=published(*[("SR-1", "requirement", None, None, ["X"]), ("SR-2", "requirement", None, None, ["X"])]))
+
+
+def test_a_whole_pdf_carries_nothing_over():
+    rows = [*CUT, row("SR-10"), row("SR-3")]
+    result = build(rows, SHEET, override=LISTED, published=LIST)
+    assert result.carried is None and references(result) == ["SR-1", "SR-2", "SR-10", "SR-3"]
+    assert any("override can go" in note for note in result.notes)
+
+
+def test_an_earlier_pdf_comes_before_a_published_list():
+    result = build(CUT, SHEET, override=LISTED, earlier=EARLIER, published=LIST)
+    assert result.carried is None and by_reference(result, "SR-10")["name"] == "Ten"
+
+
+def test_a_list_marked_incomplete_stays_incomplete():
+    assert build(CUT, SHEET, override=LISTED, published=(LIST[0], {**LIST[1], "complete": False})).complete is False
+
+
+def test_the_list_before_a_release(tmp_path):
+    assert br.published_before(tmp_path, "2026.4") is None
+    for version in ("2026.9", "2026.10", "2027.1"):
+        br.write_release(tmp_path, version, {"A": br.Result()})
+    assert br.published_before(tmp_path, "2027.1")[0] == "2026.10"
+    assert br.published_before(tmp_path, "2026.9") is None
+
+
 # --- names, text and order -------------------------------------------------
 
 def test_text_only_for_allowed_frameworks():

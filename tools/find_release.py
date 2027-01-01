@@ -15,7 +15,6 @@ import re
 import subprocess
 import sys
 import urllib.error
-import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import Pool
@@ -137,27 +136,14 @@ def download(url, path, attempts=3):
 
 
 def wanted_pdfs(frameworks, overrides):
-    """(PDF names to download, those a supplement override also needs from an earlier release)."""
-    wanted, earlier = set(), set()
+    """The names of the PDFs to download."""
+    wanted = set()
     for framework in frameworks:
         override = overrides.get(framework.header, {})
         name = override["pdf_file"]["file"] if "pdf_file" in override else framework.pdf_file
         if PDF_NAME.fullmatch(name):
             wanted.add(name)
-            if "supplement" in override:
-                earlier.add(name)
-    return sorted(wanted), sorted(earlier)
-
-
-def choose_earlier(names, trees):
-    """{PDF name: (tag, path)} from the newest earlier release that has each. trees: [(tag, [path])], newest first."""
-    found = {}
-    for tag, paths in trees:
-        for path in paths:
-            name = path.rsplit("/", 1)[-1]
-            if name in names and name not in found:
-                found[name] = (tag, path)
-    return found
+    return sorted(wanted)
 
 
 def printed_version(path):
@@ -192,19 +178,18 @@ def gh(*arguments):
 
 
 def fetch(version, releases, folder):
-    """Download to folder/scf.xlsx, folder/pdfs and folder/earlier."""
+    """Download to folder/scf.xlsx and folder/pdfs."""
     from build_requirements import read_overrides, read_workbook
     folder = folder.resolve()
     if folder.is_relative_to(TOOLS.parent):
         raise ReleaseError("download outside the repository, so nothing can be committed or run from there")
-    for name in ("pdfs", "earlier"):
-        (folder / name).mkdir(parents=True)
+    (folder / "pdfs").mkdir(parents=True)
 
     release = find_release(releases, version)
     gh("release", "download", release["tag_name"], "--repo", SCF_REPOSITORY,
        "--pattern", workbook_of(release)[1]["name"], "--output", str(folder / "scf.xlsx"))
     frameworks = read_workbook(folder / "scf.xlsx", version)
-    wanted, supplemented = wanted_pdfs(frameworks, read_overrides(TOOLS / "overrides", frameworks))
+    wanted = wanted_pdfs(frameworks, read_overrides(TOOLS / "overrides", frameworks))
     if not wanted:
         raise ReleaseError("the spreadsheet names no mapping PDFs")
 
@@ -216,22 +201,6 @@ def fetch(version, releases, folder):
         printed = dict(zip((path.name for path in paths), pool.map(printed_version, paths)))
     check_pdfs(version, wanted, missing, printed)
     print(f"{len(printed)} of {len(wanted)} mapping PDFs, all marked as SCF {version}. Missing: {missing or 'none'}")
-
-    chosen = {}
-    for earlier in public_releases(releases):
-        if set(chosen) == set(supplemented):
-            break
-        if earlier["published_at"] < release["published_at"]:
-            tag = earlier["tag_name"]
-            tree = json.loads(gh("api", f"repos/{SCF_REPOSITORY}/git/trees/{urllib.parse.quote(tag)}?recursive=1"))
-            paths = [entry["path"] for entry in tree["tree"] if entry["type"] == "blob"]
-            chosen = {**choose_earlier(supplemented, [(tag, paths)]), **chosen}
-    for name, (tag, path) in sorted(chosen.items()):
-        url = f"https://raw.githubusercontent.com/{SCF_REPOSITORY}/{urllib.parse.quote(tag)}/{urllib.parse.quote(path)}"
-        download(url, folder / "earlier" / name)
-        print(f"earlier {name}: from {tag}")
-    for name in sorted(set(supplemented) - set(chosen)):
-        print(f"earlier {name}: no earlier release still has it")
 
 
 def main():

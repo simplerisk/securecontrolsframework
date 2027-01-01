@@ -1,6 +1,7 @@
 {
   "framework": "NIST 800-53 R5.2",
   "supplement": {
+    "last_read": "2026.3",
     "reason": "The 2026.4 PDF is cut off after SR-06. The 2026.3 PDF runs to SR-12, with the same numbers in the same order up to there.",
     "missing": [
       "SR-06(01)",

@@ -80,7 +80,7 @@ jobs:
       - name: Build
         run: |
           "$RUNNER_TEMP/venv/bin/python" tools/build_requirements.py "$VERSION" "$RUNNER_TEMP/scf/scf.xlsx" \
-            "$RUNNER_TEMP/scf/pdfs" --earlier-pdfs "$RUNNER_TEMP/scf/earlier" --jobs "$(nproc)" \
+            "$RUNNER_TEMP/scf/pdfs" --jobs "$(nproc)" \
             --output "$RUNNER_TEMP/built" --report "$RUNNER_TEMP/built/report.json" >> "$RUNNER_TEMP/built/build.log" 2>&1
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

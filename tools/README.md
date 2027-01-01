@@ -24,12 +24,7 @@ previous list. It never merges. **Merging publishes the list to SimpleRisk users
 
 `find_release.py` finds the files. The version is the one in the spreadsheet's file name, as SimpleRisk reads it. The
 mapping PDFs are at the addresses in the spreadsheet, and **each SCF release overwrites them**, so only the current
-release can be built automatically. For `supplement` overrides it takes each earlier PDF from the newest earlier
-release that still has it in git, which is 2026.2 for now.
-
-**NIST 800-53 R5.2 and NIST 800-82 R3 will be held if the SCF's next PDFs for them are still cut short.** Their 2026.2
-PDFs can't be read reliably, and the 2026.3 ones that completed the 2026.4 list are no longer published. Build that
-release by hand with saved 2026.3 PDFs, so the two don't disappear from the list.
+release can be built automatically.
 
 If a run stops, it opens or updates one issue with the output:
 
@@ -64,8 +59,7 @@ on every scheduled run, which is meant to prevent that. If no run appears for a 
 3. Build. This takes 25 to 45 minutes with the default six workers:
 
    ```bash
-   /tmp/scf/bin/python tools/build_requirements.py 2026.4 /tmp/scf-2026.4/scf.xlsx /tmp/scf-2026.4/pdfs \
-       --earlier-pdfs /tmp/scf-2026.4/earlier
+   /tmp/scf/bin/python tools/build_requirements.py 2026.4 /tmp/scf-2026.4/scf.xlsx /tmp/scf-2026.4/pdfs
    ```
 
 4. Review the frameworks held and the notes. Spot-check some requirements against their PDFs, then commit.
@@ -108,7 +102,7 @@ The notes of an automatic build are public, so they don't quote text that `text_
 |---|---|
 | `framework` | The spreadsheet's column header, on one line. Required |
 | `pdf_file` | `file`, when the spreadsheet's URL names the wrong one |
-| `supplement` | The PDF is cut short and an earlier release's PDF has the rest. `missing` lists the mapped numbers absent from this release's PDF. Held if the two PDFs differ in numbers or order |
+| `supplement` | The PDF is cut short and an earlier release has the rest. `missing` lists the mapped numbers absent from this release's PDF, and `last_read` names the release whose PDF last had them. Held if the two differ in numbers or order. See below |
 | `incomplete` | As `supplement`, with no PDF to fill the gap. The `missing` numbers come from the spreadsheet, without names, and the list is marked `"complete": false` |
 | `kinds` | `{number: {kind, reason}}` for unmapped entries, such as definitions (`informational`) or a parent with its own duty (`requirement`) |
 | `headings` | `{number: reason}` for reviewed entries that stay headings |
@@ -116,5 +110,22 @@ The notes of an automatic build are public, so they don't quote text that `text_
 | `names` | `{number: {name, reason}}` where the PDF cuts off the SCF's name. `null` publishes no name |
 
 `supplement` and `incomplete` apply only while `missing` matches exactly, so a new gap is held again.
+
+### Filling a PDF that is cut short
+
+A `supplement` is filled from the newest list in `requirements/` before the release being built (`--earlier-list` names
+another). To use PDFs instead, save an earlier release's in a folder and pass `--earlier-pdfs`.
+
+- From a list, only entries after the end of this release's PDF are carried over. Names and text stay as we published
+  them, and text only where it may still be published. Mappings always come from the new spreadsheet.
+- An unmapped entry keeps its published kind, unless `kinds` changes it.
+- The pull request lists every carried entry, the list it came from and its `last_read` release, **every time**. An old
+  `last_read` means nobody has seen those entries in a PDF since then, so check them against the publisher's own document.
+- If the readable part of the PDF gains, loses or reorders a number, or the gap's mapped numbers change, the framework is
+  held. Check the change, then update `missing`, or build by hand with an earlier PDF.
+- Only the newest earlier list is used. If a framework is missing from it because it was held, name an older list that
+  has it with `--earlier-list` and build by hand.
+- When a PDF is whole again, a note says so. Remove the override then. If you reviewed the entries in a newer PDF, update
+  `last_read`.
 
 `tools/text_allowed.json` lists the frameworks whose requirement text may be published.
