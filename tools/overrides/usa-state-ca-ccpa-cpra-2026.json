@@ -1,0 +1,19 @@
+{
+  "framework": "USA California CCPA 2025",
+  "headings": {
+    "7012(g)": "A title and a limit on scope",
+    "7150": "A title",
+    "7300(a)": "A step for the person making a complaint",
+    "7220(d)": "An exception"
+  },
+  "kinds": {
+    "7004(a)": {
+      "kind": "requirement",
+      "reason": "The business must have methods for requests and consent; its sub-items are the design principles"
+    },
+    "7121(a)": {
+      "kind": "requirement",
+      "reason": "Its sub-items are only the deadlines"
+    }
+  }
+}

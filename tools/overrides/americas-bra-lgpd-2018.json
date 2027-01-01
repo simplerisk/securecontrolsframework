@@ -1,0 +1,21 @@
+{
+  "framework": "Americas Brazil LGPD 2018",
+  "headings": {
+    "II.II.12": "A definition",
+    "VII.I.48.2": "Binds the supervisory authority, not the organization"
+  },
+  "kinds": {
+    "II.I.7": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "II.II.11": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "II.IV.15": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    }
+  }
+}

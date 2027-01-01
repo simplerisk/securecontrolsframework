@@ -1,0 +1,21 @@
+{
+  "framework": "ISO 27017 2015",
+  "kinds": {
+    "1": {
+      "kind": "informational",
+      "reason": "Titled Scope: says what the standard covers"
+    },
+    "2": {
+      "kind": "informational",
+      "reason": "Titled Normative references: a list of other standards"
+    },
+    "3": {
+      "kind": "informational",
+      "reason": "Definitions and abbreviations"
+    },
+    "4.5": {
+      "kind": "informational",
+      "reason": "Describes how the standard is laid out"
+    }
+  }
+}

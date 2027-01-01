@@ -1,0 +1,44 @@
+{
+  "framework": "EMEA Luxembourg CCSF 20/750 2020",
+  "kinds": {
+    "3.4.1-30": {
+      "kind": "requirement",
+      "reason": "Institutions should establish security measures"
+    },
+    "3.4.2-31": {
+      "kind": "requirement",
+      "reason": "Institutions should define, enforce and review access control procedures"
+    },
+    "3.4.4-36": {
+      "kind": "requirement",
+      "reason": "Institutions should have procedures to prevent security issues and limit their impact"
+    },
+    "3.4.5-38": {
+      "kind": "requirement",
+      "reason": "Institutions should establish procedures to detect and respond to anomalous activity"
+    },
+    "3.5.1-60": {
+      "kind": "requirement",
+      "reason": "Institutions should establish incident processes that find and remove root causes"
+    },
+    "3.7.3-84": {
+      "kind": "requirement",
+      "reason": "Plans need options for both near and later recovery"
+    },
+    "3.7.4-89": {
+      "kind": "requirement",
+      "reason": "Continuity testing should show the business stays viable"
+    },
+    "3.2.2-5": {
+      "kind": "requirement",
+      "reason": "The technology strategy should follow the business strategy"
+    },
+    "3.6.1-63": {
+      "kind": "requirement",
+      "reason": "A policy for managing projects is a duty in itself; its sub-items only say what goes in it"
+    }
+  },
+  "headings": {
+    "3.2.3-8": "Introduces a list; its sub-items hold the content"
+  }
+}

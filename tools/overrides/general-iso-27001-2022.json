@@ -1,0 +1,13 @@
+{
+  "framework": "ISO 27001 2022",
+  "kinds": {
+    "1.0": {
+      "kind": "informational",
+      "reason": "Titled Scope: says what the standard covers"
+    },
+    "2.0": {
+      "kind": "informational",
+      "reason": "Titled Normative references: a list of other standards"
+    }
+  }
+}

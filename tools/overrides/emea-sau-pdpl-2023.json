@@ -1,0 +1,26 @@
+{
+  "framework": "EMEA Saudi Arabia PDPL",
+  "kinds": {
+    "Article 15": {
+      "kind": "requirement",
+      "reason": "Bars disclosure of personal data; its sub-items are only the exceptions"
+    },
+    "Article 16": {
+      "kind": "requirement",
+      "reason": "Bars disclosure; its sub-items are only the conditions"
+    },
+    "Article 18.2": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "Article 25": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    }
+  },
+  "headings": {
+    "Article 23": "What the implementing regulations must contain",
+    "Article 24": "What the implementing regulations must contain",
+    "Article 6": "An exception"
+  }
+}

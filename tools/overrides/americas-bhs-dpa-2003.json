@@ -1,0 +1,13 @@
+{
+  "framework": "Americas Bahamas DPA 2003",
+  "kinds": {
+    "II.6(1)": {
+      "kind": "requirement",
+      "reason": "Processing needs a legal basis; its sub-items are only the possible bases"
+    },
+    "IV.24(13)(a)": {
+      "kind": "requirement",
+      "reason": "The controller must supply a copy; its sub-items are only the exceptions"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "framework": "EMEA Serbia 87/2018",
+  "headings": {
+    "III.3.30-2": "An exception",
+    "IV.5.59": "For associations that write codes of conduct, and the Commissioner",
+    "IV.5.60": "For accredited bodies that monitor codes of conduct",
+    "IV.1.47-5": "An exception"
+  },
+  "kinds": {
+    "II.9": {
+      "kind": "requirement",
+      "reason": "The authority that processes the data must keep types of people apart; its sub-items are only examples"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "framework": "USA Federal FDA 21 CFR Part 11",
+  "kinds": {
+    "11.100(c)": {
+      "kind": "requirement",
+      "reason": "People using electronic signatures must certify them to the agency before use"
+    },
+    "11.300": {
+      "kind": "requirement",
+      "reason": "People using identification codes and passwords must control their security and integrity"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "framework": "EMEA EU GDPR 2016",
+  "kinds": {
+    "Article 6.1": {
+      "kind": "requirement",
+      "reason": "Bars processing without a legal basis; its sub-items are only the possible bases"
+    },
+    "Article 12.5": {
+      "kind": "requirement",
+      "reason": "The controller must act free of charge and must prove a request is unfounded or excessive"
+    },
+    "Article 14.3": {
+      "kind": "requirement",
+      "reason": "Its sub-items are only the deadlines"
+    },
+    "Article 35.3": {
+      "kind": "requirement",
+      "reason": "Requires an impact assessment; its sub-items are only cases where one is always needed"
+    }
+  },
+  "headings": {
+    "Article 9.2": "An exception",
+    "Article 34.3": "An exception"
+  }
+}

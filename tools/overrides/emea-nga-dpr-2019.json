@@ -1,0 +1,9 @@
+{
+  "framework": "EMEA Nigeria DPR 2019",
+  "kinds": {
+    "2.2": {
+      "kind": "requirement",
+      "reason": "Processing needs a legal basis; its sub-items are only the possible bases"
+    }
+  }
+}

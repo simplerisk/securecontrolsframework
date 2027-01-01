@@ -1,0 +1,13 @@
+{
+  "framework": "USA Virginia CDPA 2023",
+  "kinds": {
+    "59.1-582.F": {
+      "kind": "requirement",
+      "reason": "The controller must not process the data for any other purpose"
+    },
+    "59.1-577.B": {
+      "kind": "requirement",
+      "reason": "The controller must act on consumer requests; its sub-items only say how"
+    }
+  }
+}

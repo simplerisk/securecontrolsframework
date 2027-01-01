@@ -1,0 +1,16 @@
+{
+  "framework": "EMEA Switzerland FADP 2025",
+  "kinds": {
+    "6.41.3": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "6.37.2": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    }
+  },
+  "headings": {
+    "7.4.58.1": "Binds the supervisory authority, not the organization"
+  }
+}

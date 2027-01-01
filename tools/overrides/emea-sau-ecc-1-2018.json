@@ -1,0 +1,13 @@
+{
+  "framework": "EMEA Saudi Arabia ECC-1 2018",
+  "kinds": {
+    "1-10-3": {
+      "kind": "requirement",
+      "reason": "Awareness training has to include current threats; its sub-items are only the minimum subjects"
+    },
+    "1-10-4": {
+      "kind": "requirement",
+      "reason": "Cybersecurity staff must get specialist training; its sub-items are only the groups of staff"
+    }
+  }
+}

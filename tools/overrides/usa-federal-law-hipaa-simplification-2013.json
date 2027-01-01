@@ -1,0 +1,48 @@
+{
+  "framework": "USA Federal Law HIPAA Administrative Simplification 2013",
+  "names": {
+    "§ 164.520(a)": {
+      "name": "Standard: notice of privacy practices,",
+      "reason": "The PDF prints no more of this name, so a missing second line can't be ruled out"
+    }
+  },
+  "headings": {
+    "§ 164.508": "A title",
+    "§ 164.510(a)(3)(i)": "A permission",
+    "§ 164.512(f)(2)(i)": "Its list says what it covers, so it does not stand alone"
+  },
+  "kinds": {
+    "§ 164.504(f)(2)(iii)": {
+      "kind": "requirement",
+      "reason": "The plan must be kept apart from its sponsor"
+    },
+    "§ 164.508(a)(3)(i)": {
+      "kind": "requirement",
+      "reason": "Requires an authorization for marketing; its sub-items are only the exceptions"
+    },
+    "§ 164.508(b)(3)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "§ 164.508(b)(4)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "§ 164.512(j)(2)": {
+      "kind": "requirement",
+      "reason": "Bars this use or disclosure; its sub-items are only the conditions"
+    },
+    "§ 164.514(b)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "§ 164.522(a)(1)(vi)": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "§ 164.534(b)": {
+      "kind": "requirement",
+      "reason": "Its sub-items are only the deadlines"
+    }
+  }
+}

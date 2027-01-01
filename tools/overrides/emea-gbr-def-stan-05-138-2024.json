@@ -1,0 +1,17 @@
+{
+  "framework": "EMEA UK DEFSTAN 05-138 2024",
+  "names": {
+    "2316": {
+      "name": "Personal and/or Personally Identifiable Information (PII) Processing/Transparency - Control Flow",
+      "reason": "The PDF prints this name's last line over the next row"
+    },
+    "2415": {
+      "name": "Automatically Identify and Address Misconfigurations and Unauthorised Components",
+      "reason": "The PDF prints this name's last line over the next row"
+    },
+    "2416": {
+      "name": "Shared System Resources",
+      "reason": "The PDF prints the last line of 2415's name over this one"
+    }
+  }
+}

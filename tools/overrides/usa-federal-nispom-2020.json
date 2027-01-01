@@ -1,0 +1,410 @@
+{
+  "framework": "USA Federal DoW NISPOM",
+  "kinds": {
+    "§117.7 (b)": {
+      "kind": "requirement",
+      "reason": "Contractors must appoint security officials who are US citizens"
+    },
+    "§117.7 (c)": {
+      "kind": "requirement",
+      "reason": "The contractor must add other controlling or influential officials to its key management list"
+    },
+    "§117.7 (f)": {
+      "kind": "requirement",
+      "reason": "Contractors must cooperate with federal reviews and investigations"
+    },
+    "§117.7 (h)(1)": {
+      "kind": "requirement",
+      "reason": "The contractor must take part in the government's security reviews to stay eligible"
+    },
+    "§117.7 (h)(2)": {
+      "kind": "requirement",
+      "reason": "Contractors must review their program continually and self-inspect every year"
+    },
+    "§117.8(b)": {
+      "kind": "requirement",
+      "reason": "The contractor must report espionage, sabotage and similar activity to the FBI"
+    },
+    "§117.8(c)(1)": {
+      "kind": "requirement",
+      "reason": "Contractors must report adverse information about cleared employees"
+    },
+    "§117.8(c)(4)": {
+      "kind": "requirement",
+      "reason": "Contractors must report when an employee with limited access becomes a citizen"
+    },
+    "§117.8(c)(7)": {
+      "kind": "requirement",
+      "reason": "The contractor must report changes in foreign ownership or influence, and any talks that could lead to them"
+    },
+    "§117.8(c)(12)": {
+      "kind": "requirement",
+      "reason": "Contractors must report foreign classified contracts and negotiations made outside the usual channels"
+    },
+    "§117.8(d)": {
+      "kind": "requirement",
+      "reason": "The contractor must report any loss or compromise of classified information"
+    },
+    "§117.8(d)(3)": {
+      "kind": "requirement",
+      "reason": "The contractor must submit a final report after the investigation"
+    },
+    "§117.8(e)": {
+      "kind": "requirement",
+      "reason": "Contractors must establish and enforce disciplinary policies"
+    },
+    "§117.8(e)(3)": {
+      "kind": "requirement",
+      "reason": "Contractors must include the disciplinary action taken in the final report"
+    },
+    "§117.8(f)(1)": {
+      "kind": "requirement",
+      "reason": "Cleared defense contractors must report cyber incidents on classified systems immediately"
+    },
+    "§117.9 (n)": {
+      "kind": "requirement",
+      "reason": "The contractor must return or dispose of classified material when its eligibility ends"
+    },
+    "§117.10(c)": {
+      "kind": "requirement",
+      "reason": "The contractor must require proof of citizenship"
+    },
+    "§117.10(d)": {
+      "kind": "requirement",
+      "reason": "The contractor's designated reviewer must review each employee's clearance questionnaire"
+    },
+    "§117.11(c)": {
+      "kind": "requirement",
+      "reason": "The entity must complete the foreign interests certificate, and again after significant changes"
+    },
+    "§117.11(c)(2)": {
+      "kind": "requirement",
+      "reason": "The entity must notify the security agency when foreign merger or takeover talks begin"
+    },
+    "§117.11(d)(2)(iv)(A)": {
+      "kind": "requirement",
+      "reason": "The entity's trustees or proxy holders must all join its governing board"
+    },
+    "§117.11(g)": {
+      "kind": "requirement",
+      "reason": "The contractor must establish a permanent government security committee"
+    },
+    "§117.11(i)(2)": {
+      "kind": "requirement",
+      "reason": "The committee chairman must submit a yearly implementation and compliance report"
+    },
+    "§117.13(c)": {
+      "kind": "requirement",
+      "reason": "Contractors must give employees the classification guidance they need"
+    },
+    "§117.13(d)(4)": {
+      "kind": "requirement",
+      "reason": "The contractor must comply with the classification guidance"
+    },
+    "§117.13(d)(5)": {
+      "kind": "requirement",
+      "reason": "The contractor must return government information when a classified contract ends"
+    },
+    "§117.13(e)(2)": {
+      "kind": "requirement",
+      "reason": "The contractor must make a formal written challenge when the first one brings no remedy"
+    },
+    "§117.15(d)(4)": {
+      "kind": "requirement",
+      "reason": "Sets who must install the intrusion detection system and what it must cover"
+    },
+    "§117.15(d)(5)": {
+      "kind": "requirement",
+      "reason": "The contractor needs a current certification from an approved laboratory"
+    },
+    "§117.15(d)(6)(ii)": {
+      "kind": "requirement",
+      "reason": "An installation proposal must be submitted to the security agency"
+    },
+    "§117.15(f)(3)(ii)": {
+      "kind": "requirement",
+      "reason": "Contractors must establish procedures for commercial delivery"
+    },
+    "§117.15(f)(6)": {
+      "kind": "requirement",
+      "reason": "The contractor must assign enough escorts and give them written instructions"
+    },
+    "§117.15(h)(8)": {
+      "kind": "requirement",
+      "reason": "Contractors must not disclose classified information, or related unclassified information without clearance"
+    },
+    "§117.16(a)(1)": {
+      "kind": "requirement",
+      "reason": "Classified visits must be kept to a minimum"
+    },
+    "§117.16(b)(2)": {
+      "kind": "requirement",
+      "reason": "Contractors must request authorization for meetings that need a sponsor"
+    },
+    "§117.16(b)(4)": {
+      "kind": "requirement",
+      "reason": "The contractor must develop the meeting's security measures and have them approved"
+    },
+    "§117.16(b)(4)(i)": {
+      "kind": "requirement",
+      "reason": "Meeting announcements must be approved"
+    },
+    "§117.16(b)(4)(ii)": {
+      "kind": "requirement",
+      "reason": "Everyone at a classified session must have clearance and need-to-know"
+    },
+    "§117.16(b)(4)(iii)": {
+      "kind": "requirement",
+      "reason": "Classified presentations must be authorized in advance"
+    },
+    "§117.16(b)(5)": {
+      "kind": "requirement",
+      "reason": "Each contractor must obtain approval before disclosing classified information at a meeting"
+    },
+    "§117.17(a)(1)": {
+      "kind": "requirement",
+      "reason": "The need for access must be determined first, and prime contractors must pass on the security requirements"
+    },
+    "§117.17(a)(1)(ii)": {
+      "kind": "requirement",
+      "reason": "The subcontractor must have the right eligibility and safeguarding capability"
+    },
+    "§117.17(a)(2)(ii)": {
+      "kind": "requirement",
+      "reason": "The prime contractor must ask for the subcontractor's eligibility action to be started"
+    },
+    "§117.17(a)(3)": {
+      "kind": "requirement",
+      "reason": "Requesting contractors must allow enough lead time"
+    },
+    "§117.17(b)(1)": {
+      "kind": "requirement",
+      "reason": "Prime contractors must put a security classification specification in each classified subcontract"
+    },
+    "§117.19(b)(5)(vi)": {
+      "kind": "requirement",
+      "reason": "The contractor must include the security clauses in foreign contracts and subcontracts"
+    },
+    "§117.19(d)(2)(i)(A)": {
+      "kind": "requirement",
+      "reason": "Each freight arrangement must require a transportation plan"
+    },
+    "§117.19(d)(6)": {
+      "kind": "requirement",
+      "reason": "Limits the classification and size of material employees may hand carry abroad"
+    },
+    "§117.19(d)(9)(ii)": {
+      "kind": "requirement",
+      "reason": "Exempt exports must be supported by a signed authorization"
+    },
+    "§117.19(f)(2)(iv)": {
+      "kind": "requirement",
+      "reason": "Employees must not store classified information at overseas divisions"
+    },
+    "§117.19(f)(3)": {
+      "kind": "requirement",
+      "reason": "Classified material for employees abroad must go through government channels"
+    },
+    "§117.19(g)(5)": {
+      "kind": "requirement",
+      "reason": "The contractor must hold a NATO facility security clearance certificate"
+    },
+    "§117.19(g)(7)": {
+      "kind": "requirement",
+      "reason": "The contractor must give NATO briefings and yearly refreshers"
+    },
+    "§117.19(g)(10)": {
+      "kind": "requirement",
+      "reason": "The contractor's classified NATO documents must be portion-marked"
+    },
+    "§117.19(g)(10)(i)": {
+      "kind": "requirement",
+      "reason": "US-originated NATO documents must carry a reference number and date"
+    },
+    "§117.19(g)(10)(ii)": {
+      "kind": "requirement",
+      "reason": "Some NATO documents must carry reference and copy numbers"
+    },
+    "§117.19(g)(13)": {
+      "kind": "requirement",
+      "reason": "NATO documents must be stored like US documents of the same level"
+    },
+    "§117.19(g)(18)": {
+      "kind": "requirement",
+      "reason": "Accountability records are required and must be kept apart from non-NATO records"
+    },
+    "§117.19(g)(20)": {
+      "kind": "requirement",
+      "reason": "Permission must be obtained before extracting from some NATO documents"
+    },
+    "§117.19(g)(21)(i)": {
+      "kind": "requirement",
+      "reason": "Release to NATO needs an authorization and NATO markings"
+    },
+    "§117.19(g)(22)": {
+      "kind": "requirement",
+      "reason": "A NATO clearance certificate must accompany the visit request"
+    },
+    "§117.19(i)(7)": {
+      "kind": "requirement",
+      "reason": "Contractors must keep export records for five years and provide them on request"
+    },
+    "§117.20(b)": {
+      "kind": "requirement",
+      "reason": "The contractor's security officer must brief employees before access"
+    },
+    "§117.20(e)": {
+      "kind": "requirement",
+      "reason": "Transmission outside the facility is limited and otherwise needs approval"
+    },
+    "§117.21(c)(1)": {
+      "kind": "requirement",
+      "reason": "The people in key COMSEC positions must be cleared before an account is set up"
+    },
+    "§117.21(e)(1)": {
+      "kind": "requirement",
+      "reason": "Employees must be briefed before access to COMSEC information"
+    },
+    "§117.23(c)": {
+      "kind": "requirement",
+      "reason": "Contractors may take part in these programs only when the contract identifies them"
+    },
+    "§117.23(e)(1)(ii)": {
+      "kind": "requirement",
+      "reason": "Restricted data must be controlled and disseminated safely"
+    },
+    "§117.23(e)(5)(i)": {
+      "kind": "requirement",
+      "reason": "Everyone with access must have initial and refresher training"
+    },
+    "§117.23(e)(5)(ii)": {
+      "kind": "requirement",
+      "reason": "Everyone with access must have initial and refresher training"
+    },
+    "§117.23(e)(5)(iv)": {
+      "kind": "requirement",
+      "reason": "Only trained derivative classifiers may classify this matter, with refreshers every two years"
+    },
+    "§117.23(e)(5)(v)": {
+      "kind": "requirement",
+      "reason": "Only trained people may review this matter, with refreshers every two years"
+    },
+    "§117.23(e)(6)": {
+      "kind": "requirement",
+      "reason": "Sets how the contractor must mark this matter"
+    },
+    "§117.8(a)(2)": {
+      "kind": "requirement",
+      "reason": "The contractor must have procedures that teach cleared employees what to report"
+    },
+    "§117.8(c)(2)": {
+      "kind": "requirement",
+      "reason": "Contractors must report suspicious contacts; its sub-items are only examples"
+    },
+    "§117.8(c)(7)(iii)": {
+      "kind": "requirement",
+      "reason": "The contractor must report changes in key management; its sub-items only say what the statement covers"
+    },
+    "§117.8(c)(3)": {
+      "kind": "requirement",
+      "reason": "Contractors must report changes in the status of cleared employees; its sub-items are only examples"
+    },
+    "§117.10(m)(2)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "§117.13(c)(3)": {
+      "kind": "requirement",
+      "reason": "Markings must be carried over to new documents"
+    },
+    "§117.13(e)(1)": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "§117.15(d)(6)(i)(B)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "§117.15(e)(2)(v)": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "§117.15(f)(5)(ii)": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "§117.15(f)(5)(iii)": {
+      "kind": "requirement",
+      "reason": "The written authorization is a duty in itself; its sub-items only say what goes in it"
+    },
+    "§117.15(i)(3)(i)": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "§117.15(j)(i)(C)": {
+      "kind": "requirement",
+      "reason": "The contractor must justify keeping material longer; its sub-items are only the grounds"
+    },
+    "§117.19(b)(5)(vi)(F)": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "§117.19(d)(2)(ii)(D)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "§117.19(e)(3)(ii)(E)": {
+      "kind": "requirement",
+      "reason": "Long visits are allowed only when they are essential"
+    },
+    "§117.19(g)(8)": {
+      "kind": "requirement",
+      "reason": "Foreign nationals may see this material only with consent"
+    },
+    "§117.21(f)(2)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "§117.19(d)(8)(iv)": {
+      "kind": "requirement",
+      "reason": "The shipment must be ready for review; its sub-items are only the minimum"
+    }
+  },
+  "headings": {
+    "§117.7 (b)(2)": "Describes a role; its sub-items hold the duties",
+    "§117.8(c)": "Explains how a term applies",
+    "§117.8(f)": "Scope of its sub-items",
+    "§117.9 (d)": "A duty of the security agency",
+    "§117.9 (j)": "A duty of the security agency",
+    "§117.9 (m)(2)": "Sponsorship by the government customer; its sub-items are the sponsor's request",
+    "§117.10(a)(1)": "A duty of the security agency",
+    "§117.10(a)(2)": "A duty of the security agency",
+    "§117.10(b)": "Names the government bodies that set the standards",
+    "§117.10(h)": "A duty of the security agency",
+    "§117.10(l)": "A power of the security agency",
+    "§117.11(a)(1)": "How the security agency decides",
+    "§117.11(b)": "How the security agency decides",
+    "§117.11(d)(1)": "How the security agency decides",
+    "§117.11(h)": "Says more procedures may be required, and introduces examples",
+    "§117.11(i)(1)": "A duty of the security agency",
+    "§117.15(d)": "Scope of its sub-items",
+    "§117.16(a)": "Scope of its sub-items",
+    "§117.19(b)(3)": "A duty of the government customer",
+    "§117.19(b)(4)(ii)": "Advice, not a duty",
+    "§117.19(d)(2)(ii)": "Describes transport that government agencies arrange",
+    "§117.19(d)(7)(i)": "A duty of government representatives; the contractor's part is in its sub-items",
+    "§117.19(e)(3)(ii)(C)": "A duty of the government agency",
+    "§117.19(f)(2)(iii)(A)": "A duty of the government security official",
+    "§117.19(g)(11)": "Describes the form in which guidance arrives",
+    "§117.19(g)(17)(ii)": "A duty of the registry",
+    "§117.23(a)": "Explains that contracts set these requirements; its first sub-item holds the contractor's duty",
+    "§117.23(e)(3)": "Background on the law",
+    "§117.7 (h)(1)(iii)": "Binds federal agencies, not the contractor",
+    "§117.10(f)(1)": "A permission, whose conditions are its sub-items",
+    "§117.11(a)": "Background",
+    "§117.15(d)(6)(i)": "A permission to ask for approval",
+    "§117.15(h)(7)": "Its list says what it covers, so it does not stand alone",
+    "§117.19(b)(5)(vi)(A)": "Its list says what it covers, so it does not stand alone",
+    "§117.19(e)(2)(ii)": "Explains why visits are requested"
+  }
+}

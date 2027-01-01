@@ -1,0 +1,37 @@
+{
+  "framework": "NIST 800-53 R5.2",
+  "supplement": {
+    "reason": "The 2026.4 PDF is cut off after SR-06. The 2026.3 PDF runs to SR-12, with the same numbers in the same order up to there.",
+    "missing": [
+      "SR-06(01)",
+      "SR-07",
+      "SR-08",
+      "SR-09",
+      "SR-09(01)",
+      "SR-10",
+      "SR-11",
+      "SR-11(01)",
+      "SR-11(02)",
+      "SR-11(03)",
+      "SR-12"
+    ]
+  },
+  "names": {
+    "AC-04(24)": {
+      "name": "Information Flow Enforcement | Internal Normalized Format",
+      "reason": "The 2026.4 PDF cuts off the last line of this name; the 2026.3 PDF has it in full"
+    },
+    "CP-03(02)": {
+      "name": "Contingency Training | Mechanisms Used in Training Environments",
+      "reason": "The 2026.4 PDF cuts off the last line of this name; the 2026.3 PDF has it in full"
+    },
+    "IA-04(09)": {
+      "name": "Identifier Management | Attribute Maintenance and Protection",
+      "reason": "The 2026.4 PDF cuts off the last line of this name; the 2026.3 PDF has it in full"
+    },
+    "IR-02(02)": {
+      "name": "Incident Response Training | Automated Training Environments",
+      "reason": "The 2026.4 PDF cuts off the last line of this name; the 2026.3 PDF has it in full"
+    }
+  }
+}

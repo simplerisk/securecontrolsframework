@@ -1,0 +1,16 @@
+{
+  "framework": "USA Oregon CPA 2023",
+  "kinds": {
+    "Section 4(6)": {
+      "kind": "requirement",
+      "reason": "The controller must establish an appeal process"
+    },
+    "Section 5(4)": {
+      "kind": "requirement",
+      "reason": "The notice is a duty in itself; its sub-items only say what goes in it"
+    }
+  },
+  "headings": {
+    "Section 9(3)(a)": "Binds the Attorney General"
+  }
+}

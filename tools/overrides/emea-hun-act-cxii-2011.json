@@ -1,0 +1,25 @@
+{
+  "framework": "EMEA Hungary Act CXII 2011",
+  "kinds": {
+    "II.10.11(1)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "II.11.12(3)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "II.13.17(2)": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "II.18.24(1)": {
+      "kind": "requirement",
+      "reason": "The organization must appoint a data protection officer; its sub-items only say which organizations"
+    },
+    "IV.23.33(2)": {
+      "kind": "requirement",
+      "reason": "These bodies must publish the information; its sub-items only say which bodies"
+    }
+  }
+}

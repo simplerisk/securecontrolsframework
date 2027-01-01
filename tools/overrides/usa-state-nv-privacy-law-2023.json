@@ -1,0 +1,28 @@
+{
+  "framework": "USA Nevada Privacy Law 2023",
+  "headings": {
+    "603A.340": "A title",
+    "603A.495": "A title",
+    "603A.495.3": "Introduces a list of bans; its sub-items hold them",
+    "603A.520": "A title",
+    "603A.215.3": "An exception"
+  },
+  "kinds": {
+    "603A.500.1": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "603A.510.3(a)": {
+      "kind": "requirement",
+      "reason": "The business may not charge for this information; its sub-items only say when"
+    },
+    "603A.540.1": {
+      "kind": "requirement",
+      "reason": "Bars these geofences; its sub-items are only the purposes"
+    },
+    "603A.545": {
+      "kind": "requirement",
+      "reason": "Bars discrimination against consumers; its sub-items are only the grounds"
+    }
+  }
+}

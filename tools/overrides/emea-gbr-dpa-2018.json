@@ -1,0 +1,133 @@
+{
+  "framework": "EMEA UK DPA 2018",
+  "names": {
+    "Schedule 3": {
+      "name": null,
+      "reason": "The PDF cuts off the rest of this name"
+    }
+  },
+  "kinds": {
+    "Section 75(2)": {
+      "kind": "requirement",
+      "reason": "The controller must tell the Commissioner about these transfers"
+    },
+    "Section 91(1)": {
+      "kind": "requirement",
+      "reason": "The controller must keep the data secure"
+    },
+    "Section 35(2)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "Section 38(3)": {
+      "kind": "requirement",
+      "reason": "Requires groups of people to be kept apart in the data; its sub-items are only examples"
+    },
+    "Section 41(2)": {
+      "kind": "requirement",
+      "reason": "Bars this processing; its sub-items are only the conditions"
+    },
+    "Section 73(1)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "Section 86(2)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "Section 94(10)": {
+      "kind": "requirement",
+      "reason": "The controller must act on the request; its sub-items are only the deadlines"
+    },
+    "Section 95(1)": {
+      "kind": "requirement",
+      "reason": "The controller must supply a copy in writing; its sub-items are only the exceptions"
+    },
+    "Section 99(3)": {
+      "kind": "requirement",
+      "reason": "The notice is a duty in itself; its sub-items only say what goes in it"
+    },
+    "Section 105(2)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "Section 106": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "Schedule 2, Part 3, Para 16(3)": {
+      "kind": "requirement",
+      "reason": "The controller must weigh all the circumstances; its sub-items are only examples"
+    },
+    "Schedule 2, Part 4, Para 25(3)": {
+      "kind": "requirement",
+      "reason": "Its sub-items are only the deadlines"
+    },
+    "Section 170(5)": {
+      "kind": "requirement",
+      "reason": "Bars offering this data for sale; its sub-items are only the conditions"
+    },
+    "Section 171(5)": {
+      "kind": "requirement",
+      "reason": "Bars this processing; its sub-items are only the conditions"
+    },
+    "Section 184(1)": {
+      "kind": "requirement",
+      "reason": "Bars demanding these records; its sub-items only say in which contexts"
+    },
+    "Section 184(2)": {
+      "kind": "requirement",
+      "reason": "Bars demanding these records; its sub-items are only the conditions"
+    }
+  },
+  "headings": {
+    "Section 74(2)": "A limit on the Secretary of State",
+    "Section 116": "A duty of the Commissioner",
+    "Section 119(4)": "A duty of the Commissioner",
+    "Section 135": "Scope of its sub-items",
+    "Section 146(4)": "What the Commissioner's notice must say",
+    "Section 17(2)": "Binds the Commissioner",
+    "Section 17(3)": "Binds the accreditation body",
+    "Section 73(5)": "An exception",
+    "Section 94(6)": "An exception",
+    "Section 120B": "Binds the Commissioner",
+    "Section 123(3)": "Binds the Commissioner",
+    "Section 127(3)": "Binds the court",
+    "Section 127(4)": "Binds the Commissioner",
+    "Section 130(4)": "Binds the Commissioner",
+    "Section 132(1)": "Binds the Commissioner and staff",
+    "Section 143(1)": "Binds the Commissioner",
+    "Section 143(8)": "A limit on evidence in court",
+    "Section 147(6)": "Binds the Commissioner",
+    "Section 148B(7)": "A limit on evidence in court",
+    "Section 152(1)": "Binds the Commissioner",
+    "Section 152(2)": "Binds the court",
+    "Section 153(3)": "How to appeal to the court",
+    "Section 156(1)": "Binds the Commissioner",
+    "Section 156(2)": "Binds the court",
+    "Section 156(4)": "Binds the Commissioner",
+    "Section 177(3)": "What the Commissioner's guidance must contain",
+    "Section 189(5)": "Binds the Secretary of State",
+    "Section 194(4)": "Binds the court",
+    "Section 194(5)": "Binds the Commissioner",
+    "Section 197(1)": "Who may prosecute",
+    "Section 197(2)": "Who may prosecute",
+    "Schedule 2, Part 1, Para 4(3)": "Binds the Secretary of State",
+    "Schedule 2, Part 1, Para 4(4)": "Binds the Secretary of State",
+    "Schedule 5, Para 4(5)": "Who may sit on an appeal panel",
+    "Schedule 12A, Para 18(4)": "Binds members of the Commission",
+    "Schedule 15, Para 4(1)": "Binds the judge",
+    "Schedule 15, Para 16(1)": "A limit on evidence in court",
+    "Schedule 16, Para 9(1)": "Binds the Commissioner",
+    "Schedule 19, Part 2, Para 300(1B)": "Wording it puts into another law",
+    "Schedule 19, Part 2, Para 307(2)": "Wording it puts into another law",
+    "Schedule 19, Part 2, Para 312(2)": "Wording it puts into another law",
+    "Schedule 19, Part 2, Para 415(5)": "Wording it puts into another law",
+    "Section 75(3)(c)": "Its list says what it covers, so it does not stand alone",
+    "Section 76(3)(c)": "Its list says what it covers, so it does not stand alone",
+    "Section 94(9)": "Its list says what it covers, so it does not stand alone",
+    "Section 144": "Its list says what it covers, so it does not stand alone",
+    "Section 148C": "Its list says what it covers, so it does not stand alone",
+    "Section 170(1)": "Its list says what it covers, so it does not stand alone"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "framework": "EMEA EU AI Act",
+  "kinds": {
+    "Article 5.2": {
+      "kind": "requirement",
+      "reason": "The law enforcement authority using the system must assess rights impact and register it first"
+    },
+    "Article 25.3": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "Article 43.1(b)": {
+      "kind": "requirement",
+      "reason": "Its sub-items only say when this duty applies"
+    },
+    "Article 49.4": {
+      "kind": "requirement",
+      "reason": "These registrations must go in the non-public part of the database"
+    },
+    "Article 59.1": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "Article 60.4": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "Article 78.1": {
+      "kind": "requirement",
+      "reason": "Everyone involved must keep information confidential; its sub-items are only examples of what to protect"
+    },
+    "Article 5.1(h)": {
+      "kind": "requirement",
+      "reason": "A banned practice, like the other items of its parent; its sub-items are only the exceptions"
+    }
+  },
+  "headings": {
+    "Article 36.9": "How long certificates stay valid, and duties of authorities",
+    "Article 41.1": "A power of the Commission",
+    "Article 58.1": "A duty of the Commission",
+    "Article 66": "A duty of the Board",
+    "Article 68.2": "How the Commission selects the scientific panel",
+    "Article 74.1": "Scope of its sub-items",
+    "Article 79.6": "A duty of the market surveillance authority",
+    "Article 89.2": "A right to complain, and what a complaint contains",
+    "Article 96.1": "A duty of the Commission",
+    "Article 101.1": "A power of the Commission",
+    "Article 113": "Application dates",
+    "Article 36.8": "When a certificate stays valid",
+    "Article 74.13": "Conditions on access by the authorities",
+    "Article 95.2": "Binds the supervisory authority, not the organization"
+  }
+}

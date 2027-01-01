@@ -1,0 +1,29 @@
+{
+  "framework": "USA Federal DoW NNPI (unclass) 2010",
+  "kinds": {
+    "10-7.c": {
+      "kind": "requirement",
+      "reason": "The information assurance manager must report every incident"
+    },
+    "11-3": {
+      "kind": "requirement",
+      "reason": "The systems need formal approval before use"
+    },
+    "11-3.a(2)": {
+      "kind": "requirement",
+      "reason": "The program manager must weigh the options and record the choice"
+    },
+    "13-2.b": {
+      "kind": "requirement",
+      "reason": "Other electronics must be covered by a security plan"
+    },
+    "12-3": {
+      "kind": "requirement",
+      "reason": "Approval is needed before equipment leaves the country"
+    }
+  },
+  "headings": {
+    "10-7": "Assigns a role; its sub-items hold the duties",
+    "12-2.f(3)": "A permission, whose conditions are its sub-items"
+  }
+}

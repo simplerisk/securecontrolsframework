@@ -1,0 +1,20 @@
+{
+  "framework": "APAC India RBI PPI 2025",
+  "kinds": {
+    "12.3.0": {
+      "kind": "requirement",
+      "reason": "The issuer must hold customer funds in escrow"
+    },
+    "8": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    },
+    "10": {
+      "kind": "requirement",
+      "reason": "Bars this; its sub-items are only the exceptions"
+    }
+  },
+  "headings": {
+    "12.4.0": "A permission, whose conditions are its sub-items"
+  }
+}

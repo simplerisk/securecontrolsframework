@@ -1,0 +1,21 @@
+{
+  "framework": "APAC India DPDPA 2023",
+  "kinds": {
+    "4(1)": {
+      "kind": "requirement",
+      "reason": "Allows this only on conditions, and its sub-items are only those conditions"
+    },
+    "5(1)": {
+      "kind": "requirement",
+      "reason": "The notice is a duty in itself; its sub-items only say what goes in it"
+    },
+    "5(2)(a)": {
+      "kind": "requirement",
+      "reason": "The notice is a duty in itself; its sub-items only say what goes in it"
+    }
+  },
+  "headings": {
+    "17(1)": "An exception",
+    "23(2)": "About the board's own acts"
+  }
+}

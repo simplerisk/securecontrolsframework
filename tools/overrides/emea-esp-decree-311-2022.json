@@ -1,0 +1,12 @@
+{
+  "framework": "EMEA Spain Royal Decree 311 2022",
+  "headings": {
+    "Article 5": "Introduces a list; its sub-items hold the content"
+  },
+  "kinds": {
+    "Article 28(1)": {
+      "kind": "requirement",
+      "reason": "Entities must adopt the listed security measures; its sub-items are only what to weigh"
+    }
+  }
+}
